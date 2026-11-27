@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070611">
+  <title>Neon Snake Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1>NEON <strong>SNAKE</strong></h1>
+      </div>
+      <div class="status-pills" aria-label="Game scores">
+        <div class="stat-pill">
+          <span>SCORE</span>
+          <strong id="score">000</strong>
+        </div>
+        <div class="stat-pill">
+          <span>LENGTH</span>
+          <strong id="length">03</strong>
+        </div>
+        <div class="stat-pill best">
+          <span>BEST</span>
+          <strong id="best">000</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="game-layout">
+      <aside class="control-panel left-panel" aria-label="Difficulty">
+        <p class="panel-label">DIFFICULTY</p>
+        <div class="difficulty-options" role="radiogroup" aria-label="Select difficulty">
+          <button class="difficulty" data-difficulty="easy" role="radio" aria-checked="false">
+            <span>EASY</span><small>Slow</small>
+          </button>
+          <button class="difficulty active" data-difficulty="normal" role="radio" aria-checked="true">
+            <span>NORMAL</span><small>Classic</small>
+          </button>
+          <button class="difficulty" data-difficulty="hard" role="radio" aria-checked="false">
+            <span>HARD</span><small>Fast</small>
+          </button>
+        </div>
+        <button id="pauseBtn" class="action-btn">
+          <span class="pause-icon" aria-hidden="true"></span>
+          <span id="pauseText">PAUSE</span>
+        </button>
+      </aside>
+
+      <div class="game-column">
+        <div class="canvas-frame">
+          <canvas id="gameCanvas" width="600" height="600" aria-label="Snake game"></canvas>
+          <div id="gameOverlay" class="game-overlay">
+            <div class="overlay-card">
+              <p id="overlayEyebrow">READY?</p>
+              <h2 id="overlayTitle">START GAME</h2>
+              <p id="overlayMessage">Choose your difficulty, then press start.</p>
+              <button id="startBtn" class="start-btn">START</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="keyboard-hint">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+          <span class="hint-divider">or</span>
+          <span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span>
+          <span class="hint-divider">to move</span>
+        </div>
+      </div>
+
+      <aside class="control-panel right-panel" aria-label="Actions">
+        <p class="panel-label">CONTROLS</p>
+        <button id="restartBtn" class="icon-action">
+          <span class="restart-icon" aria-hidden="true">↻</span>
+          <span>RESTART</span>
+        </button>
+        <div class="mobile-pad" aria-label="Touch direction controls">
+          <button class="dpad up" data-direction="up" aria-label="Move up">▲</button>
+          <button class="dpad left" data-direction="left" aria-label="Move left">◀</button>
+          <button class="dpad down" data-direction="down" aria-label="Move down">▼</button>
+          <button class="dpad right" data-direction="right" aria-label="Move right">▶</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
